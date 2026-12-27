@@ -22,7 +22,7 @@ fn git(root: &Path, args: &[&str]) {
 #[test]
 fn committed_snapshot_only() {
     let root = std::env::temp_dir().join(format!(
-        "reporapi-test-{}-{}",
+        "reporapi test {} {}",
         std::process::id(),
         time::OffsetDateTime::now_utc().unix_timestamp_nanos()
     ));

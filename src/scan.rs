@@ -23,7 +23,7 @@ fn git(root: &Path, args: &[&str], max: usize, stop: &Stop, deadline: Instant) -
         .env("GIT_ALLOW_PROTOCOL", "")
         .env("GIT_OPTIONAL_LOCKS", "0")
         .env("GIT_NO_REPLACE_OBJECTS", "1")
-        .env("GIT_DIR", root.join(".git"))
+        .env("GIT_DIR", ".git")
         .current_dir(root)
         .args(["--no-pager", "--no-replace-objects"])
         .args(args);
