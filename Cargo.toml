@@ -1,0 +1,46 @@
+[package]
+name = "reporapi"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.100.1"
+authors = ["Mikael Kalesaran"]
+description = "Review and manage GitHub repositories from the terminal"
+license = "MIT"
+publish = false
+keywords = ["github", "repositories", "terminal", "tui"]
+categories = ["command-line-utilities"]
+include = ["/src/**", "/tests/*.rs", "/tests/*.py", "/Cargo.lock", "/Cargo.toml", "/LICENSE", "/README.md"]
+
+[lib]
+name = "reporapi"
+
+[[bin]]
+name = "reporapi"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4.6", features = ["derive"] }
+clap_complete = "4.6"
+ratatui = { version = "0.30.2", default-features = false, features = ["crossterm_0_29", "layout-cache", "unstable-rendered-line-info"] }
+crossterm = "0.29"
+thiserror = "2"
+unicode-segmentation = "1"
+unicode-width = "0.2"
+time = { version = "0.3", features = ["parsing"] }
+base64 = { version = "0.23", default-features = false, features = ["std"] }
+httpdate = "1"
+reqwest = { version = "0.13", default-features = false, features = ["rustls"] }
+sha2 = { version = "0.11", default-features = false }
+tokio = { version = "1", features = ["macros", "rt", "time"] }
+url = "2"
+
+[target.'cfg(unix)'.dependencies]
+signal-hook = "0.3"
+nix = { version = "0.31", default-features = false, features = ["process", "signal"] }
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(reporapi_fixture)'] }
+
+[profile.release]
+strip = true
+lto = "thin"
